@@ -1,0 +1,25 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.com">
+<head>
+    <title>
+        index
+    </title>
+</head>
+
+<body>
+<br/>
+<div>
+    <p th:text="${person.getName()}">Name</p>
+    <br/>
+    <p th:text="'Id: ' + ${person.getId()}">Id</p>
+    <br/>
+    <p th:text="${person.getAge()}">Age</p>
+    <br/>
+    <p th:text="${person.getEmail()}">Email</p>
+</div>
+<hr/>
+<a th:href="@{/people/{id}/edit(id=${person.getId()})}">Edit</a>
+<a th:href="@{/people}" th:text="Back">Back link</a>
+
+</body>
+</html>

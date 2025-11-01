@@ -1,0 +1,21 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.com">
+<head>
+    <title>
+        index
+    </title>
+</head>
+
+<body>
+<br/>
+<div th:each="person : ${people}">
+    <a th:href="@{people/{id}(id=${person.getId()})}" th:text="${person.name}">Person</a>
+    <br/>
+</div>
+<hr/>
+<a th:href="@{people/new}">Create new person</a>
+<br/>
+
+
+</body>
+</html>
