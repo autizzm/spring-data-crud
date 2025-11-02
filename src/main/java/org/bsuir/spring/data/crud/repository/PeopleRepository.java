@@ -5,6 +5,7 @@ import jakarta.persistence.EntityManagerFactory;
 import org.bsuir.spring.data.crud.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -20,38 +21,32 @@ public class PeopleRepository {
         this.emf = emf;
     }
 
+    @Transactional
     public void delete(int id){
         EntityManager em = emf.createEntityManager();
-        em.getTransaction().begin();
         Person person = em.find(Person.class, id);
         em.remove(person);
-        em.getTransaction().commit();
     }
 
+    @Transactional
     public void update(Person person, int id){
         EntityManager em = emf.createEntityManager();
-        em.getTransaction().begin();
         Person personOriginal = em.find(Person.class, id);
         personOriginal.setAge(person.getAge());
         personOriginal.setName(person.getName());
         personOriginal.setEmail(person.getEmail());
-        em.getTransaction().commit();
     }
 
+    @Transactional
     public void save(Person person){
         EntityManager em = emf.createEntityManager();
-        em.getTransaction().begin();
         em.persist(person);
-        em.getTransaction().commit();
-        em.close();
     }
+
 
     public Person get(int id){
         EntityManager em = emf.createEntityManager();
-        em.getTransaction().begin();
         Person person = em.find(Person.class, id);
-        em.getTransaction().commit();
-        em.close();
         return person;
         //return people.stream().filter(p -> p.getId() == id).toList().get(0);
     }

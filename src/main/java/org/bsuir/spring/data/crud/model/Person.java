@@ -1,10 +1,7 @@
 package org.bsuir.spring.data.crud.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.*;
 
 @Entity(name="Person")
 @Table(name="Person")
@@ -16,6 +13,7 @@ public class Person {
 
     @Column(name="name")
     @NotEmpty(message="Name cannot be empty")
+    @Size(min=5, max=100, message="name length must be between 5 and 100 characters")
     private String name;
 
     @Column(name="age")
@@ -25,6 +23,7 @@ public class Person {
 
     @Column(name="email")
     @Email(message="incorrect email format")
+    @Size(min=5, max=100, message="email length must be between 5 and 100 characters")
     private String email;
 
     public Person(){}
