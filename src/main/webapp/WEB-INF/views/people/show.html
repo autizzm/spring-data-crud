@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.com">
 <head>
     <title>
-        index
+        Show
     </title>
 </head>
 
@@ -20,6 +20,9 @@
 <hr/>
 <a th:href="@{/people/{id}/edit(id=${person.getId()})}">Edit</a>
 <a th:href="@{/people}" th:text="Back">Back link</a>
+<form th:method="DELETE" th:action="@{/people/{id}(id=${person.getId()})}">
+    <input type="submit" value="Delete"/>
+</form>
 
 </body>
 </html>

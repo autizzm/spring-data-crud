@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.com">
 <head>
     <title>
-        index
+        Edit form
     </title>
 </head>
 
@@ -10,14 +10,17 @@
 <br/>
 <form th:method="PATCH" th:action="@{/people/{id}(id=${person.getId()})}" th:object="${person}">
     <label for="name">Name: </label>
-    <input type="text" id="name" th:filed="*{name}"/>
+    <input type="text" id="name" th:field="*{name}"/>
+    <div th:if="${#fields.hasErrors('name')}" style="color:red" th:errors="*{name}">Email error</div>
     <br/>
     <label for="age">Age</label>
-    <input type="number" min="0" max="120" id="age" th:field="*{age}"/>
+    <input type="number"id="age" th:field="*{age}"/>
+    <div th:if="${#fields.hasErrors('age')}" style="color:red" th:errors="*{age}">Email error</div>
     <br/>
     <label for="email">Email</label>
     <!-- to try Hibernate validation on email -->
     <input type="text" id="email" th:field="*{email}"/>
+    <div th:if="${#fields.hasErrors('email')}" style="color:red" th:errors="*{email}">Email error</div>
     <br/>
     <input type="submit" value="Update">
 </form>

@@ -1,9 +1,30 @@
 package org.bsuir.spring.data.crud.model;
 
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Min;
+
+@Entity(name="Person")
+@Table(name="Person")
 public class Person {
+    @Id
+    @Column(name="id")
+    @GeneratedValue(strategy= GenerationType.IDENTITY)
     private int id;
+
+    @Column(name="name")
+    @NotEmpty(message="Name cannot be empty")
     private String name;
+
+    @Column(name="age")
+    @Min(value=0, message="age cannot be less than zero")
+    @Max(value=150, message="age cannot be greater than 150")
     private int age;
+
+    @Column(name="email")
+    @Email(message="incorrect email format")
     private String email;
 
     public Person(){}

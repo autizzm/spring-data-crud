@@ -2,6 +2,7 @@ package org.bsuir.spring.data.crud.config;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
+import org.bsuir.spring.data.crud.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
@@ -30,7 +31,7 @@ public class SpringConfig implements WebMvcConfigurer {
 
     @Bean(destroyMethod = "close")
     public EntityManagerFactory entityManagerFactory(){
-        org.hibernate.cfg.Configuration configuration = new org.hibernate.cfg.Configuration().addAnnotatedClasses();
+        org.hibernate.cfg.Configuration configuration = new org.hibernate.cfg.Configuration().addAnnotatedClasses(Person.class);
         return configuration.buildSessionFactory();
     }
 

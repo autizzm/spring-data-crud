@@ -4,6 +4,7 @@ import org.apache.catalina.Context;
 import org.apache.catalina.Host;
 import org.apache.catalina.LifecycleException;
 import org.apache.catalina.WebResourceRoot;
+import org.apache.catalina.loader.WebappLoader;
 import org.apache.catalina.startup.Tomcat;
 import org.apache.catalina.webresources.DirResourceSet;
 import org.apache.catalina.webresources.StandardRoot;
@@ -22,6 +23,10 @@ public class TomcatRunner {
         String webAppLocation = new File("src/main/webapp/").getAbsolutePath();
 
         Context context = tomcat.addWebapp(host, "/myapp", webAppLocation);
+
+        WebappLoader webappLoader = new WebappLoader();
+        webappLoader.setDelegate(true);
+        context.setLoader(webappLoader);
 
         File classesDir = new File("target/classes");
         WebResourceRoot resources = new StandardRoot(context);
